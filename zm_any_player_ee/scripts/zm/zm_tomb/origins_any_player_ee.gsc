@@ -9,21 +9,8 @@ main()
 	{
 		replaceFunc( func, ::open_box );
 	}
-}
 
-init()
-{
-	thread onPlayerConnect();
-}
-
-onPlayerConnect()
-{
-	for (;;)
-	{
-		level waittill( "connected", player );
-		player thread msg();
-		player = undefined;
-	}
+	maps\mp\zombies\_zm_utility::onPlayerConnect_callback( ::msg );
 }
 
 msg()

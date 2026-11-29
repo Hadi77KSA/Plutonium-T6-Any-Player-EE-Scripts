@@ -1,30 +1,24 @@
-#include common_scripts\utility;
+#define MAXIS_1P_DEFAULT 1
 
 #define CHECK_OVERRIDE(__str_override_name,__n_default_value,__var) \
-	if ( __var != maps\mp\_utility::getDvarIntDefault( __str_override_name, __n_default_value ) ) \
+	val = maps\mp\_utility::getDvarIntDefault( __str_override_name, __n_default_value ); \
+	\
+	if ( __var != val ) \
 	{ \
-		__var = maps\mp\_utility::getDvarIntDefault( __str_override_name, __n_default_value ); \
+		__var = val; \
 		iPrintLn( __str_override_name, ": ", __var ); \
-	}
+	} \
+	\
+	val = undefined;
 
-#define MAXIS_1P_DEFAULT 1
+#include common_scripts\utility;
 
 init()
 {
 	if ( maps\mp\zombies\_zm_sidequests::is_sidequest_allowed( "zclassic" ) )
 	{
-		thread onPlayerConnect();
+		maps\mp\zombies\_zm_utility::onPlayerConnect_callback( ::msg );
 		thread sidequest_main();
-	}
-}
-
-onPlayerConnect()
-{
-	for (;;)
-	{
-		level waittill( "connected", player );
-		player thread msg();
-		player = undefined;
 	}
 }
 

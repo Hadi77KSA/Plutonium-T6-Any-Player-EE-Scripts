@@ -1,14 +1,3 @@
-#include common_scripts\utility;
-#include maps\mp\_utility;
-#include maps\mp\zm_highrise_sq_pts;
-
-#define CHECK_OVERRIDE(__str_override_name,__n_default_value,__var) \
-	if ( __var != maps\mp\_utility::getDvarIntDefault( __str_override_name, __n_default_value ) ) \
-	{ \
-		__var = maps\mp\_utility::getDvarIntDefault( __str_override_name, __n_default_value ); \
-		iPrintLn( __str_override_name, ": ", __var ); \
-	}
-
 #define ELEVATORS_DEFAULT -1
 #define DRG_PUZZLE_DEFAULT -1
 #define MAXIS_PTS_1P_DEFAULT 1
@@ -16,11 +5,80 @@
 #define MAXIS_PTS_IGNORE_HAS_BALL_DEFAULT true
 #define RICH_PTS_DEFAULT -1
 
+#define CHECK_OVERRIDE(__str_override_name,__n_default_value,__var) \
+	val = maps\mp\_utility::getDvarIntDefault( __str_override_name, __n_default_value ); \
+	\
+	if ( __var != val ) \
+	{ \
+		__var = val; \
+		iPrintLn( __str_override_name, ": ", __var ); \
+	} \
+	\
+	val = undefined;
+
+#define NOOP(__a,__b)
+#define SQ_2_PLACE_BALL_TRIGGER_CLEANUP(__s_lion_spot) \
+	if ( isdefined( __s_lion_spot.pts_putdown_trigs ) && __s_lion_spot.pts_putdown_trigs.size > 0 ) \
+	{ \
+		foreach ( t_putdown in __s_lion_spot.pts_putdown_trigs ) \
+		{ \
+			t_putdown notify( "delete" ); \
+		} \
+		\
+		t_putdown = undefined; \
+		pts_putdown_trigs_remove_for_spot( __s_lion_spot ); \
+	}
+
+#define SQ_2_PLACE_BALL_THINK(__player,__s_lion_spot) \
+	if ( isdefined( __s_lion_spot.pts_putdown_trigs[__player.characterindex] ) ) \
+	{ \
+		__player thread place_ball_think( __s_lion_spot.pts_putdown_trigs[__player.characterindex], __s_lion_spot ); \
+	}
+
+#define SQ_2_TRAMPLE_STEAM_CREATE_TRIGS(__player,__s_lion_spot) \
+	pts_putdown_trigs_create_for_spot( __s_lion_spot, __player ); \
+	SQ_2_PLACE_BALL_THINK( __player, __s_lion_spot );
+
+#define SQ_2_TRAMPLE_STEAM_BUDDY_ELSE_LOGIC(__player,__s_lion_spot_buddy) \
+	else \
+	{ \
+		SQ_2_TRAMPLE_STEAM_CREATE_TRIGS( __player, __s_lion_spot_buddy ); \
+	}
+
+#define SQ_2_TRAMPLE_STEAM_CHECKS(__player,__s_lion_spot,__buddy_else_logic,__buddy_place_ball_think) \
+	var1 = MAXIS_PTS_1P_DEFAULT; \
+	CHECK_OVERRIDE( "any_player_ee_highrise_maxis_pts_1p", MAXIS_PTS_1P_DEFAULT, var1 ); \
+	var3 = MAXIS_PTS_3P_DEFAULT; \
+	CHECK_OVERRIDE( "any_player_ee_highrise_maxis_pts_3p", MAXIS_PTS_3P_DEFAULT, var3 ); \
+	\
+	if ( isdefined( level.pts_lion ) && ( level.pts_lion < 4 || level.pts_lion == var1 || level.pts_lion == var3 ) ) \
+	{ \
+		if ( isdefined( __s_lion_spot.springpad_buddy.springpad ) || level.pts_lion == var1 || ( level.pts_lion == var3 && flag( "pts_2_generator_1_started" ) && !isdefined( __s_lion_spot.which_ball ) && !isdefined( __s_lion_spot.springpad_buddy.which_ball ) ) ) \
+		{ \
+			if ( !isdefined( __s_lion_spot.springpad_buddy.springpad ) ) \
+			{ \
+				maps\mp\zm_highrise_sq_pts::pts_putdown_trigs_create_for_spot( __s_lion_spot, __player ); \
+			} \
+			__buddy_else_logic( __player, __s_lion_spot.springpad_buddy ); \
+			\
+			SQ_2_TRAMPLE_STEAM_CREATE_TRIGS( __player, __s_lion_spot ); \
+		} \
+	} \
+	else if ( isdefined( __s_lion_spot.springpad_buddy.springpad ) && !isdefined( __s_lion_spot.which_ball ) && !isdefined( __s_lion_spot.springpad_buddy.which_ball ) ) \
+	{ \
+		SQ_2_PLACE_BALL_THINK( __player, __s_lion_spot ); \
+		__buddy_place_ball_think( __player, __s_lion_spot.springpad_buddy ); \
+	}
+
+#include common_scripts\utility;
+#include maps\mp\_utility;
+#include maps\mp\zm_highrise_sq_pts;
+
 init()
 {
 	if ( maps\mp\zombies\_zm_sidequests::is_sidequest_allowed( "zclassic" ) )
 	{
-		thread onPlayerConnect();
+		maps\mp\zombies\_zm_utility::onPlayerConnect_callback( ::msg );
 
 		if ( set_dvar_int_if_unset( "any_player_ee_highrise_nav", "1" ) )
 		{
@@ -28,16 +86,6 @@ init()
 		}
 
 		thread sidequest_main();
-	}
-}
-
-onPlayerConnect()
-{
-	for (;;)
-	{
-		level waittill( "connected", player );
-		player thread msg();
-		player = undefined;
 	}
 }
 
@@ -234,60 +282,6 @@ sq_atd_drg_puzzle()
 }
 
 // Trample Steam steps
-
-#define NOOP(__a,__b)
-#define SQ_2_PLACE_BALL_TRIGGER_CLEANUP(__s_lion_spot) \
-	if ( isdefined( __s_lion_spot.pts_putdown_trigs ) && __s_lion_spot.pts_putdown_trigs.size > 0 ) \
-	{ \
-		foreach ( t_putdown in __s_lion_spot.pts_putdown_trigs ) \
-		{ \
-			t_putdown notify( "delete" ); \
-		} \
-		\
-		t_putdown = undefined; \
-		pts_putdown_trigs_remove_for_spot( __s_lion_spot ); \
-	}
-
-#define SQ_2_PLACE_BALL_THINK(__player,__s_lion_spot) \
-	if ( isdefined( __s_lion_spot.pts_putdown_trigs[__player.characterindex] ) ) \
-	{ \
-		__player thread place_ball_think( __s_lion_spot.pts_putdown_trigs[__player.characterindex], __s_lion_spot ); \
-	}
-
-#define SQ_2_TRAMPLE_STEAM_CREATE_TRIGS(__player,__s_lion_spot) \
-	pts_putdown_trigs_create_for_spot( __s_lion_spot, __player ); \
-	SQ_2_PLACE_BALL_THINK( __player, __s_lion_spot );
-
-#define SQ_2_TRAMPLE_STEAM_BUDDY_ELSE_LOGIC(__player,__s_lion_spot_buddy) \
-	else \
-	{ \
-		SQ_2_TRAMPLE_STEAM_CREATE_TRIGS( __player, __s_lion_spot_buddy ); \
-	}
-
-#define SQ_2_TRAMPLE_STEAM_CHECKS(__player,__s_lion_spot,__buddy_else_logic,__buddy_place_ball_think) \
-	var1 = MAXIS_PTS_1P_DEFAULT; \
-	CHECK_OVERRIDE( "any_player_ee_highrise_maxis_pts_1p", MAXIS_PTS_1P_DEFAULT, var1 ); \
-	var3 = MAXIS_PTS_3P_DEFAULT; \
-	CHECK_OVERRIDE( "any_player_ee_highrise_maxis_pts_3p", MAXIS_PTS_3P_DEFAULT, var3 ); \
-	\
-	if ( isdefined( level.pts_lion ) && ( level.pts_lion < 4 || level.pts_lion == var1 || level.pts_lion == var3 ) ) \
-	{ \
-		if ( isdefined( __s_lion_spot.springpad_buddy.springpad ) || level.pts_lion == var1 || ( level.pts_lion == var3 && flag( "pts_2_generator_1_started" ) && !isdefined( __s_lion_spot.which_ball ) && !isdefined( __s_lion_spot.springpad_buddy.which_ball ) ) ) \
-		{ \
-			if ( !isdefined( __s_lion_spot.springpad_buddy.springpad ) ) \
-			{ \
-				maps\mp\zm_highrise_sq_pts::pts_putdown_trigs_create_for_spot( __s_lion_spot, __player ); \
-			} \
-			__buddy_else_logic( __player, __s_lion_spot.springpad_buddy ); \
-			\
-			SQ_2_TRAMPLE_STEAM_CREATE_TRIGS( __player, __s_lion_spot ); \
-		} \
-	} \
-	else if ( isdefined( __s_lion_spot.springpad_buddy.springpad ) && !isdefined( __s_lion_spot.which_ball ) && !isdefined( __s_lion_spot.springpad_buddy.which_ball ) ) \
-	{ \
-		SQ_2_PLACE_BALL_THINK( __player, __s_lion_spot ); \
-		__buddy_place_ball_think( __player, __s_lion_spot.springpad_buddy ); \
-	}
 
 sq_1()
 {

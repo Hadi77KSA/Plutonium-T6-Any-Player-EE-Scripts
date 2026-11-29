@@ -1,16 +1,3 @@
-#include common_scripts\utility;
-#include maps\mp\_utility;
-#include maps\mp\zm_buried_sq;
-#include maps\mp\zm_buried_sq_ip;
-#include maps\mp\zombies\_zm_utility;
-
-#define CHECK_OVERRIDE(__str_override_name,__n_default_value,__var) \
-	if ( __var != maps\mp\_utility::getDvarIntDefault( __str_override_name, __n_default_value ) ) \
-	{ \
-		__var = maps\mp\_utility::getDvarIntDefault( __str_override_name, __n_default_value ); \
-		iPrintLn( __str_override_name, ": ", __var ); \
-	}
-
 #define MAXIS_CTW_DEFAULT 2
 #define MAXIS_IP_SHOW_ORDER_DEFAULT 2
 #define MAXIS_IP_TIMEOUT_DEFAULT -1
@@ -18,23 +5,30 @@
 #define OWS_DEFAULT -1
 #define METAGAME_DEFAULT 4
 
+#define CHECK_OVERRIDE(__str_override_name,__n_default_value,__var) \
+	val = maps\mp\_utility::getDvarIntDefault( __str_override_name, __n_default_value ); \
+	\
+	if ( __var != val ) \
+	{ \
+		__var = val; \
+		iPrintLn( __str_override_name, ": ", __var ); \
+	} \
+	\
+	val = undefined;
+
+#include common_scripts\utility;
+#include maps\mp\_utility;
+#include maps\mp\zm_buried_sq;
+#include maps\mp\zm_buried_sq_ip;
+#include maps\mp\zombies\_zm_utility;
+
 init()
 {
 	if ( maps\mp\zombies\_zm_sidequests::is_sidequest_allowed( "zclassic" ) )
 	{
-		thread onPlayerConnect();
+		onPlayerConnect_callback( ::msg );
+		onPlayerConnect_callback( ::sq_metagame );
 		thread sidequest_main();
-		thread sq_metagame_on_player_connect();
-	}
-}
-
-onPlayerConnect()
-{
-	for (;;)
-	{
-		level waittill( "connected", player );
-		player thread msg();
-		player = undefined;
 	}
 }
 
@@ -380,17 +374,9 @@ ows_target_delete_timer()
 	}
 }
 
-sq_metagame_on_player_connect()
-{
-	for (;;)
-	{
-		thread sq_metagame();
-		level waittill( "sq_metagame_player_connected" );
-	}
-}
-
 sq_metagame()
 {
+	waittillframeend;
 	level endon( "sq_metagame_player_connected" );
 	flag_wait( "sq_intro_vo_done" );
 

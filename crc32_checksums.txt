@@ -1,39 +1,5 @@
-zm_any_player_ee\scripts\zm\Patches\buried_body_fix.gsc
-- 0xEB48378D (1.4.3-1.4.4)
-- 0x4760097D
-- 0xDDBEDEF9 (1.4.2)
-- 0xFFEFA654 (1.3.1–1.4.1)
-- 0x44907E92 (1.2.1–1.3.0)
-
-Patches\buried_any_player_ee-body_fix.gsc
-- 0x6DC14AE8 (1.2)
-- 0xB0D3D17A
-- 0x066A80D3 (1.1.2)
-- 0xEE2D1900
-- 0xCF8863F7
-- 0xA41CCE54
-- 0x568DF4F4 (1.1.1)
-
 zm_any_player_ee\Patches\die_rise_extra_no_reset_floor_puzzle.gsc
 - 0xD98A6542 (1.5.1–current)
-
-zm_any_player_ee\scripts\zm\Patches\die_rise_any_player_ee-no_reset.gsc
-- 0xBCA0DCB9 (1.4.4–1.5.0)
-- 0x94B8A523
-- 0x1EF98907 (1.4.3)
-- 0x26933213
-- 0xA093404A
-- 0x52D977F1
-- 0x521D8897
-- 0x40D123A2 (1.4.1–1.4.2)
-- 0x7F2D43AA
-- 0x4BE7BCE4 (1.4.0)
-- 0x7EBE8CC3 (1.3.1)
-- 0xA24E4912 (1.3.0)
-- 0xB71C3808 (1.2–1.2.1)
-- 0xCD233724 (1.1.2)
-- 0xD22DE5F3
-- 0xA3DABB4E (1.1.1)
 
 zm_any_player_ee\Patches\nav_autocomplete.gsc
 - 0x68BCFF52 (v2.4.1–current)
@@ -50,7 +16,8 @@ zm_any_player_ee\Patches\nav_autocomplete.gsc
 - 0xEEFA8398 (after 1.2.1)
 
 zm_any_player_ee\scripts\zm\zm_buried\buried_any_player_ee.gsc
-- 0xCD6C5F65 (v2.6.1–current)
+- 0xF79C445F (v2.6.2–current)
+- 0xCD6C5F65 (v2.6.1)
 - 0xF31E13A8 (v2.5.0–v2.6.0)
 - 0xC2F8613D (v2.4.1)
 - 0x76309645 (v2.4.0)
@@ -72,26 +39,9 @@ zm_any_player_ee\scripts\zm\zm_buried\buried_any_player_ee.gsc
 - 0xF33EE9CB (1.1.1)
 - 0xE12A442A (1.0–1.1)
 
-zm_any_player_ee\scripts\zm\zm_buried\super_any_player_ee.gsc
-- 0xC2D2F635 (1.5.1–v1.6.0)
-- 0x38510665 (1.5.0)
-- 0x30B0EC3C
-
-zm_any_player_ee\scripts\zm\zm_buried\super_ee_any_player.gsc
-- 0x42F2BE06 (1.4.4)
-- 0x9E9EA583 (1.4.3)
-- 0x517EC41C (1.4.0–1.4.2)
-- 0x55CABDD7 (1.3.1)
-- 0x7145975A (1.2.1–1.3.0)
-- 0x8F24E14F (1.2)
-- 0x1B127A8E
-- 0x11772DB1 (1.1.2)
-- 0x7EF819F0
-- 0x122B1ACC
-- 0x656E442D (1.1.1)
-
 zm_any_player_ee\scripts\zm\zm_highrise\die_rise_any_player_ee.gsc
-- 0x4ABA0FFD (v2.5.0–current)
+- 0xDFD0BB08 (v2.6.2–current)
+- 0x4ABA0FFD (v2.5.0–v2.6.1)
 - 0xDAF56D58 (v2.4.1)
 - 0xD4049078 (v2.4.0)
 - 0x74A2B8C1 (v2.3.0)
@@ -118,7 +68,8 @@ zm_any_player_ee\scripts\zm\zm_highrise\die_rise_any_player_ee.gsc
 - 0xEF681238 (1.0)
 
 zm_any_player_ee\scripts\zm\zm_tomb\origins_any_player_ee.gsc
-- 0x117330F6 (v2.6.0–current)
+- 0x3057217F (v2.6.2–current)
+- 0x117330F6 (v2.6.0–v2.6.1)
 - 0xBF3A9DD8 (v2.5.0–v2.5.1)
 - 0xB1A14D14 (v2.4.1)
 - 0x7D4A51E7 (v2.0.0–v2.4.0)
@@ -127,7 +78,8 @@ zm_any_player_ee\scripts\zm\zm_tomb\origins_any_player_ee.gsc
 - 0x8E093AAB
 
 zm_any_player_ee\scripts\zm\zm_transit\tranzit_maxis_any_player_ee.gsc
-- 0xEC3BEB7E (v2.5.0–current)
+- 0xF9F8F526 (v2.6.2–current)
+- 0xEC3BEB7E (v2.5.0–v2.6.1)
 - 0xEEDA6EEF (v2.4.1)
 - 0x79A8FB0D (v2.3.0–v2.4.0)
 - 0x8C020E11 (v2.0.0–v2.2.0)
@@ -137,6 +89,58 @@ zm_any_player_ee\scripts\zm\zm_transit\tranzit_maxis_any_player_ee.gsc
 - 0xA54994AF (1.4.3)
 - 0x028E4FEF (1.4.1–1.4.2)
 - 0xEE8CDC79
+
+zm_any_player_ee\scripts\zm\Patches\buried_body_fix.gsc
+- 0xEB48378D (1.4.3-1.4.4)
+- 0x4760097D
+- 0xDDBEDEF9 (1.4.2)
+- 0xFFEFA654 (1.3.1–1.4.1)
+- 0x44907E92 (1.2.1–1.3.0)
+
+Patches\buried_any_player_ee-body_fix.gsc
+- 0x6DC14AE8 (1.2)
+- 0xB0D3D17A
+- 0x066A80D3 (1.1.2)
+- 0xEE2D1900
+- 0xCF8863F7
+- 0xA41CCE54
+- 0x568DF4F4 (1.1.1)
+
+zm_any_player_ee\scripts\zm\Patches\die_rise_any_player_ee-no_reset.gsc
+- 0xBCA0DCB9 (1.4.4–1.5.0)
+- 0x94B8A523
+- 0x1EF98907 (1.4.3)
+- 0x26933213
+- 0xA093404A
+- 0x52D977F1
+- 0x521D8897
+- 0x40D123A2 (1.4.1–1.4.2)
+- 0x7F2D43AA
+- 0x4BE7BCE4 (1.4.0)
+- 0x7EBE8CC3 (1.3.1)
+- 0xA24E4912 (1.3.0)
+- 0xB71C3808 (1.2–1.2.1)
+- 0xCD233724 (1.1.2)
+- 0xD22DE5F3
+- 0xA3DABB4E (1.1.1)
+
+zm_any_player_ee\scripts\zm\zm_buried\super_any_player_ee.gsc
+- 0xC2D2F635 (1.5.1–v1.6.0)
+- 0x38510665 (1.5.0)
+- 0x30B0EC3C
+
+zm_any_player_ee\scripts\zm\zm_buried\super_ee_any_player.gsc
+- 0x42F2BE06 (1.4.4)
+- 0x9E9EA583 (1.4.3)
+- 0x517EC41C (1.4.0–1.4.2)
+- 0x55CABDD7 (1.3.1)
+- 0x7145975A (1.2.1–1.3.0)
+- 0x8F24E14F (1.2)
+- 0x1B127A8E
+- 0x11772DB1 (1.1.2)
+- 0x7EF819F0
+- 0x122B1ACC
+- 0x656E442D (1.1.1)
 
 zm_any_player_ee\scripts\zm\zm_transit\tranzit_any_player_ee.gsc
 - 0xD6B6B8C4 (1.4.0)
